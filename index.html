@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOU & YOUR BODY - Sức Khỏe Sinh Sản Học Đường Cà Mau</title>
+    <!-- Tải Tailwind CSS từ CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Thiết lập cấu hình Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#007BFF', /* Màu xanh chính - mạnh mẽ, tin cậy */
+                        'secondary-pink': '#FF6B81', /* Màu hồng phụ - thân thiện, cởi mở */
+                        'background-light': '#F8F9FA', 
+                        'text-dark': '#333333',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Đảm bảo font chữ và màu nền */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+        }
+        /* Gradient và hiệu ứng hover cho nút CTA */
+        .cta-gradient {
+            background: linear-gradient(90deg, #FF6B81, #FF4B6C);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.6);
+        }
+        /* Ẩn tất cả các phần nội dung mặc định */
+        .page-section {
+            display: none;
+            /* Đảm bảo không bị giật khi chuyển trang */
+            min-height: 50vh; 
+        }
+        /* Hiển thị phần nội dung active */
+        .page-section.active {
+            display: block;
+        }
+        /* Kiểu cho nav link active */
+        .nav-link.active {
+            color: #007BFF;
+            font-weight: 600;
+            border-bottom: 2px solid #007BFF;
+        }
+        .nav-link {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        /* Giới hạn chiều cao cho phần hỏi đáp trên mọi thiết bị */
+        .qa-list-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        /* Hiệu ứng bóng đổ nhẹ cho các thẻ nội dung */
+        .shadow-lg-hover:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="text-text-dark">
+
+    <!-- Header & Navigation (Dùng sticky để cố định khi cuộn) -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo và Tên Trang Web -->
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center bg-primary-blue text-white font-bold text-lg">Y</div>
+                <span class="text-xl font-bold text-text-dark">YOU & YOUR BODY</span>
+            </div>
+
+            <!-- Menu và CTA (Dùng data-target để điều hướng bằng JS) -->
+            <nav class="flex items-center space-x-6">
+                <div class="hidden md:flex space-x-6">
+                    <a class="nav-link text-text-dark hover:text-primary-blue font-medium pb-1" data-target="page-home">Trang Chủ</a>
+                    <a class="nav-link text-text-dark hover:text-primary-blue font-medium pb-1" data-target="page-knowledge">Kho Kiến Thức</a>
+                    <a class="nav-link text-text-dark hover:text-primary-blue font-medium pb-1" data-target="page-qa">Góc Hỏi Đáp</a>
+                    <a class="nav-link text-text-dark hover:text-primary-blue font-medium pb-1" data-target="page-activities">Hoạt Động</a>
+                    <a class="nav-link text-text-dark hover:text-primary-blue font-medium pb-1" data-target="page-resources">Tài Nguyên</a>
+                </div>
+                
+                <a class="nav-link cta-gradient text-white px-4 py-2 rounded-full font-semibold shadow-lg text-sm hidden sm:block" data-target="page-qa">
+                    HỎI CHUYÊN GIA
+                </a>
+
+                <!-- Nút menu cho mobile (hamburger) -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-text-dark hover:bg-background-light transition duration-150" aria-label="Menu">
+                    <div class="w-6 h-0.5 bg-text-dark mb-1.5"></div>
+                    <div class="w-6 h-0.5 bg-text-dark"></div>
+                    <div class="w-6 h-0.5 bg-text-dark mt-1.5"></div>
+                </button>
+            </nav>
+        </div>
+        <!-- Menu Mobile (Ẩn/Hiện bằng JS) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg border-t border-gray-100">
+            <a class="nav-link block text-text-dark hover:bg-primary-blue/10 font-medium px-5 py-3" data-target="page-home">Trang Chủ</a>
+            <a class="nav-link block text-text-dark hover:bg-primary-blue/10 font-medium px-5 py-3" data-target="page-knowledge">Kho Kiến Thức</a>
+            <a class="nav-link block text-text-dark hover:bg-primary-blue/10 font-medium px-5 py-3" data-target="page-qa">Góc Hỏi Đáp</a>
+            <a class="nav-link block text-text-dark hover:bg-primary-blue/10 font-medium px-5 py-3" data-target="page-activities">Hoạt Động</a>
+            <a class="nav-link block text-text-dark hover:bg-primary-blue/10 font-medium px-5 py-3" data-target="page-resources">Tài Nguyên</a>
+            <a class="nav-link block text-center cta-gradient text-white font-semibold m-4 py-3 rounded-full" data-target="page-qa">
+                HỎI CHUYÊN GIA
+            </a>
+        </div>
+    </header>
+
+    <!-- Container Nội Dung Chính -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- ===== TRANG CHỦ (PAGE-HOME) ===== -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <main class="pt-10 pb-20">
+                <div class="flex flex-col md:flex-row items-center justify-between bg-white rounded-xl shadow-2xl p-8 md:p-16 border-t-8 border-primary-blue">
+                    <!-- Văn bản -->
+                    <div class="md:w-1/2 mb-10 md:mb-0">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-primary-blue mb-4">
+                            HIỂU ĐÚNG VỀ CƠ THỂ.
+                            <span class="text-secondary-pink block mt-2">TỰ TIN SỐNG KHỎE.</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 mb-8">
+                            Hướng dẫn đáng tin cậy, khoa học và thân thiện về sức khỏe sinh sản dành cho học sinh Cà Mau.
+                        </p>
+                        <a class="nav-link inline-block cta-gradient text-white text-lg font-bold px-8 py-3 rounded-full shadow-xl hover:shadow-2xl transition duration-300" data-target="page-knowledge">
+                            BẮT ĐẦU KHÁM PHÁ NGAY
+                        </a>
+                    </div>
+                    <!-- Hình minh họa (CSS/Tailwind) -->
+                    <div class="md:w-1/2 flex justify-center items-center">
+                        <div class="w-80 h-80 bg-primary-blue/10 rounded-full flex items-center justify-center relative animate-pulse-slow">
+                            <div class="w-60 h-60 bg-white rounded-full shadow-inner-lg"></div>
+                            <div class="absolute top-10 left-10 w-20 h-20 bg-primary-blue/80 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md">Tin cậy</div>
+                            <div class="absolute bottom-10 right-10 w-20 h-20 bg-secondary-pink/80 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md">Thân thiện</div>
+                            <div class="absolute bottom-16 left-8 w-16 h-16 bg-white shadow-lg rounded-full text-3xl flex items-center justify-center">❤️</div>
+                            <div class="absolute top-16 right-8 w-16 h-16 bg-white shadow-lg rounded-full text-3xl flex items-center justify-center">🛡️</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <!-- Feature Section (Tính năng nổi bật) -->
+            <section class="py-10">
+                <h2 class="text-3xl font-bold text-center text-text-dark mb-10">4 Lĩnh Vực Hỗ Trợ Chính</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-primary-blue hover:shadow-xl transition duration-300 text-center shadow-lg-hover">
+                        <div class="bg-primary-blue/10 p-4 w-16 h-16 mx-auto rounded-full mb-4 flex items-center justify-center text-3xl">🌱</div>
+                        <h3 class="text-xl font-bold text-primary-blue mb-2">Giới Tính & Cơ Thể</h3>
+                        <p class="text-gray-500 text-sm">Hiểu rõ về tuổi dậy thì, thay đổi cơ thể và sự đa dạng giới tính.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-secondary-pink hover:shadow-xl transition duration-300 text-center shadow-lg-hover">
+                        <div class="bg-secondary-pink/10 p-4 w-16 h-16 mx-auto rounded-full mb-4 flex items-center justify-center text-3xl">🤝</div>
+                        <h3 class="text-xl font-bold text-secondary-pink mb-2">Quan Hệ Lành Mạnh</h3>
+                        <p class="text-gray-500 text-sm">Tìm hiểu về sự đồng thuận, ranh giới và cách giao tiếp tích cực.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-primary-blue hover:shadow-xl transition duration-300 text-center shadow-lg-hover">
+                        <div class="bg-primary-blue/10 p-4 w-16 h-16 mx-auto rounded-full mb-4 flex items-center justify-center text-3xl">🛡️</div>
+                        <h3 class="text-xl font-bold text-primary-blue mb-2">Phương Pháp Bảo Vệ</h3>
+                        <p class="text-gray-500 text-sm">Thông tin về tránh thai, phòng ngừa STI và tình dục an toàn.</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-secondary-pink hover:shadow-xl transition duration-300 text-center shadow-lg-hover">
+                        <div class="bg-secondary-pink/10 p-4 w-16 h-16 mx-auto rounded-full mb-4 flex items-center justify-center text-3xl">💬</div>
+                        <h3 class="text-xl font-bold text-secondary-pink mb-2">Tư Vấn Trực Tuyến</h3>
+                        <p class="text-gray-500 text-sm">Gửi câu hỏi ẩn danh và nhận phản hồi từ chuyên gia được xác minh.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+        
+        <!-- ===== KHO KIẾN THỨC (PAGE-KNOWLEDGE) ===== -->
+        <section id="page-knowledge" class="page-section py-12">
+            <h2 class="text-4xl font-extrabold text-center text-primary-blue mb-4">Kho Kiến Thức</h2>
+            <p class="text-lg text-gray-600 text-center mb-12">Khám phá các chủ đề quan trọng về sức khỏe sinh sản, được thiết kế cho bạn.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Module "Chiếc Áo Mới" -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl shadow-lg-hover border-l-8 border-primary-blue">
+                    <div class="p-8 bg-primary-blue/10">
+                        <h3 class="text-3xl font-bold text-primary-blue mb-2">Module "Chiếc Áo Mới"</h3>
+                        <p class="text-lg font-semibold text-text-dark">Hiểu đúng về Tuổi Dậy Thì & Cơ Thể.</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Cung cấp tài liệu và video giải thích các thay đổi về tâm sinh lý, kinh nguyệt (nữ), vỡ giọng, xuất tinh (nam) một cách khoa học.</p>
+                        <a href="#" class="font-semibold text-primary-blue hover:underline">Xem chi tiết &raquo;</a>
+                    </div>
+                </div>
+                <!-- Module "Tấm Lòng Lành" -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl shadow-lg-hover border-l-8 border-secondary-pink">
+                    <div class="p-8 bg-secondary-pink/10">
+                        <h3 class="text-3xl font-bold text-secondary-pink mb-2">Module "Tấm Lòng Lành"</h3>
+                        <p class="text-lg font-semibold text-text-dark">Quan Hệ & Ranh Giới Lành Mạnh.</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Tập trung vào kỹ năng giao tiếp, sự đồng thuận (consent), cách đặt ra và tôn trọng ranh giới trong các mối quan hệ.</p>
+                        <a href="#" class="font-semibold text-secondary-pink hover:underline">Xem chi tiết &raquo;</a>
+                    </div>
+                </div>
+                <!-- Module "Ngôi Sao Định Hướng" -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl shadow-lg-hover border-l-8 border-primary-blue">
+                    <div class="p-8 bg-primary-blue/10">
+                        <h3 class="text-3xl font-bold text-primary-blue mb-2">Module "Ngôi Sao Định Hướng"</h3>
+                        <p class="text-lg font-semibold text-text-dark">Sức Khỏe Tình Dục & Bảo Vệ An Toàn.</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Thông tin chi tiết, chính xác về các biện pháp tránh thai (đặc biệt là bao cao su) và phòng ngừa STIs. (Nội dung cho lứa tuổi THPT).</p>
+                        <a href="#" class="font-semibold text-primary-blue hover:underline">Xem chi tiết &raquo;</a>
+                    </div>
+                </div>
+                <!-- Module "Món Quà Bí Ẩn" -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl shadow-lg-hover border-l-8 border-secondary-pink">
+                    <div class="p-8 bg-secondary-pink/10">
+                        <h3 class="text-3xl font-bold text-secondary-pink mb-2">Module "Món Quà Bí Ẩn"</h3>
+                        <p class="text-lg font-semibold text-text-dark">Giới Tính, Xu Hướng Tình Dục và Sự Đa Dạng.</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Giúp học sinh hiểu về LGBTQ+, tôn trọng sự đa dạng, chống lại định kiến và bắt nạt.</p>
+                        <a href="#" class="font-semibold text-secondary-pink hover:underline">Xem chi tiết &raquo;</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Góc Vui Vẻ/Quiz -->
+            <div class="bg-white rounded-xl shadow-2xl p-8 mt-12 text-center border-t-4 border-primary-blue">
+                <h3 class="text-3xl font-bold text-primary-blue mb-4">Góc Vui Vẻ</h3>
+                <p class="text-gray-600 mb-6">Bạn đã sẵn sàng kiểm tra kiến thức của mình chưa? Chọn một chủ đề để bắt đầu bài quiz nhanh!</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="bg-primary-blue/10 text-primary-blue font-semibold px-6 py-2 rounded-full hover:bg-primary-blue hover:text-white transition duration-300 shadow-md">Quiz Tuổi Dậy Thì</button>
+                    <button class="bg-secondary-pink/10 text-secondary-pink font-semibold px-6 py-2 rounded-full hover:bg-secondary-pink hover:text-white transition duration-300 shadow-md">Quiz Tình Bạn & Tình Yêu</button>
+                    <button class="bg-primary-blue/10 text-primary-blue font-semibold px-6 py-2 rounded-full hover:bg-primary-blue hover:text-white transition duration-300 shadow-md">Quiz An Toàn</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GÓC HỎI ĐÁP (PAGE-QA) ===== -->
+        <section id="page-qa" class="page-section py-12">
+            <h2 class="text-4xl font-extrabold text-center text-primary-blue mb-4">Góc Hỏi Đáp Ẩn Danh</h2>
+            <p class="text-lg text-gray-600 text-center mb-12">Nơi an toàn để bạn đặt câu hỏi và nhận được câu trả lời từ chuyên gia.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Form Gửi Câu Hỏi -->
+                <div class="bg-white rounded-xl shadow-2xl p-8 border-t-4 border-secondary-pink">
+                    <h3 class="text-2xl font-bold text-secondary-pink mb-4">Thư Viện Tự Tin Cùng Tụi Mình</h3>
+                    <p class="text-gray-600 mb-6">Mọi câu hỏi đều được **ẩn danh 100%**. Chỉ có chuyên gia mới xem được nội dung bạn gửi. Hãy thoải mái chia sẻ nhé!</p>
+                    <form id="qa-form">
+                        <div class="mb-4">
+                            <label for="qa-topic" class="block text-sm font-semibold text-text-dark mb-2">Chủ đề câu hỏi (để phân loại):</label>
+                            <select id="qa-topic" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary-pink">
+                                <option value="">Chọn chủ đề...</option>
+                                <option>Tuổi Dậy Thì / Cơ Thể</option>
+                                <option>Tình Cảm / Quan Hệ</option>
+                                <option>Biện Pháp An Toàn / STIs</option>
+                                <option>Tâm Lý / Giới Tính</option>
+                                <option>Khác</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="qa-question" class="block text-sm font-semibold text-text-dark mb-2">Câu hỏi của bạn:</label>
+                            <textarea id="qa-question" rows="8" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary-pink" placeholder="Nhập thắc mắc của bạn ở đây..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full cta-gradient text-white text-lg font-bold px-8 py-3 rounded-full shadow-xl hover:shadow-2xl transition duration-300">
+                            GỬI ẨN DANH
+                        </button>
+                        <!-- Thông báo phản hồi của form (thay thế cho alert) -->
+                        <p id="qa-success" class="font-semibold mt-4 text-center" style="display: none;"></p>
+                    </form>
+                </div>
+                
+                <!-- Các câu hỏi đã trả lời -->
+                <div class="bg-white rounded-xl shadow-2xl p-8 border-t-4 border-primary-blue">
+                    <h3 class="text-2xl font-bold text-primary-blue mb-4">Mục "Tích Cực Mạnh" (Hỏi Đáp Công Khai)</h3>
+                    <p class="text-gray-600 mb-6">Đọc các câu hỏi phổ biến đã được chuyên gia trả lời. Có thể bạn cũng đang thắc mắc điều này!</p>
+                    <div class="space-y-6 qa-list-container pr-2">
+                        <!-- Câu hỏi 1 -->
+                        <div class="border-b border-gray-200 pb-4">
+                            <h4 class="font-bold text-text-dark mb-2 text-primary-blue">Hỏi: Em nên làm gì khi bắt đầu có kinh nguyệt?</h4>
+                            <p class="text-gray-600 text-sm"><span class="font-semibold text-secondary-pink">Chuyên gia trả lời:</span> Đây là một dấu hiệu hoàn toàn bình thường của tuổi dậy thì. Điều quan trọng là giữ vệ sinh sạch sẽ, sử dụng băng vệ sinh đúng cách (thay 4 tiếng/lần) và ghi lại chu kỳ của mình...</p>
+                        </div>
+                        <!-- Câu hỏi 2 -->
+                        <div class="border-b border-gray-200 pb-4">
+                            <h4 class="font-bold text-text-dark mb-2 text-primary-blue">Hỏi: Làm thế nào để từ chối bạn bè nếu em chưa sẵn sàng?</h4>
+                            <p class="text-gray-600 text-sm"><span class="font-semibold text-secondary-pink">Chuyên gia trả lời:</span> Ranh giới cá nhân là rất quan trọng. Bạn hoàn toàn có quyền nói "Không" một cách rõ ràng, dứt khoát nhưng vẫn tôn trọng bạn. Hãy nói về cảm xúc thật của mình và đề nghị... </p>
+                        </div>
+                        <!-- Câu hỏi 3 -->
+                        <div class="border-b border-gray-200 pb-4">
+                            <h4 class="font-bold text-text-dark mb-2 text-primary-blue">Hỏi: Sử dụng bao cao su có an toàn tuyệt đối không?</h4>
+                            <p class="text-gray-600 text-sm"><span class="font-semibold text-secondary-pink">Chuyên gia trả lời:</span> Khi được sử dụng đúng cách, bao cao su là biện pháp rất hiệu quả để phòng tránh thai và STIs. Tuy nhiên, không có biện pháp nào là 100%. Điều quan trọng là... </p>
+                        </div>
+                        <div class="pb-4 text-center">
+                            <a href="#" class="text-sm text-primary-blue hover:underline font-semibold">Xem thêm các câu hỏi đã trả lời &raquo;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HOẠT ĐỘNG (PAGE-ACTIVITIES) ===== -->
+        <section id="page-activities" class="page-section py-12">
+            <h2 class="text-4xl font-extrabold text-center text-primary-blue mb-4">Hoạt Động & Tương Tác</h2>
+            <p class="text-lg text-gray-600 text-center mb-12">Tham gia cùng chúng mình qua các hoạt động sáng tạo và lắng nghe các chia sẻ hữu ích!</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Mục III: Giải Điệu Mở Lòng (Podcast) -->
+                <div class="bg-white rounded-xl shadow-2xl p-8 border-t-4 border-secondary-pink">
+                    <div class="text-center mb-6">
+                        <div class="bg-secondary-pink/10 p-4 w-20 h-20 mx-auto rounded-full mb-4 flex items-center justify-center text-5xl">🎙️</div>
+                        <h3 class="text-3xl font-bold text-secondary-pink">Podcast "Giải Điệu Mở Lòng"</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6 text-center">Lắng nghe các bác sĩ và giáo viên tư vấn chia sẻ về các câu chuyện có thật (đã giấu tên) và đọc các câu trả lời hay nhất từ "Góc Hỏi Đáp".</p>
+                    
+                    <!-- Giả lập trình phát Podcast -->
+                    <div class="bg-gray-100 rounded-lg p-4 shadow-inner">
+                        <p class="font-semibold text-text-dark">Tập mới nhất: Hiểu về Sự Đồng Thuận</p>
+                        <div class="flex items-center space-x-3 mt-3">
+                            <div class="w-10 h-10 bg-secondary-pink text-white rounded-full flex items-center justify-center text-xl font-bold cursor-pointer hover:opacity-80 transition duration-150">&#9654;</div>
+                            <div class="w-full h-2 bg-gray-300 rounded-full">
+                                <div class="w-1/4 h-2 bg-secondary-pink rounded-full"></div>
+                            </div>
+                            <span class="text-sm text-gray-500">04:12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mục III: Sáng tạo Tác phẩm -->
+                <div class="bg-white rounded-xl shadow-2xl p-8 border-t-4 border-primary-blue">
+                    <div class="text-center mb-6">
+                        <div class="bg-primary-blue/10 p-4 w-20 h-20 mx-auto rounded-full mb-4 flex items-center justify-center text-5xl">🎨</div>
+                        <h3 class="text-3xl font-bold text-primary-blue">Cuộc thi "Sáng tạo Tác phẩm"</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6 text-center">Phát động cuộc thi làm video/ảnh/bài viết ngắn về chủ đề "Sức Khỏe Vị Thành Niên". Tác phẩm xuất sắc sẽ được đăng tải vinh danh!</p>
+
+                    <div class="bg-primary-blue/10 rounded-lg p-6 text-center shadow-inner">
+                        <h4 class="font-bold text-primary-blue text-xl mb-3">Chủ đề tháng này: "Vẽ Infographic về Chu kỳ Kinh nguyệt"</h4>
+                        <p class="text-sm text-gray-700 mb-4">Gửi bài dự thi về Fanpage của chúng mình trước ngày 30/11!</p>
+                        <a href="#" class="font-semibold text-primary-blue hover:underline">Xem Thể Lệ & Gửi Bài &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TÀI NGUYÊN (PAGE-RESOURCES) ===== -->
+        <section id="page-resources" class="page-section py-12">
+            <h2 class="text-4xl font-extrabold text-center text-primary-blue mb-4">Tài Nguyên Hỗ Trợ tại Cà Mau</h2>
+            <p class="text-lg text-gray-600 text-center mb-12">Đây là các địa chỉ đáng tin cậy bạn có thể tìm đến khi cần hỗ trợ trực tiếp.</p>
+            
+            <div class="bg-white rounded-xl shadow-2xl p-8 border-t-4 border-secondary-pink">
+                <h3 class="text-2xl font-bold text-text-dark mb-6 text-secondary-pink">Các Trung tâm Chăm sóc Sức khỏe</h3>
+                <ul class="list-disc list-inside space-y-4 text-gray-700 ml-4">
+                    <li class="pl-2">
+                        <span class="font-semibold text-text-dark">Trung tâm Kiểm soát Bệnh tật (CDC) Cà Mau:</span>
+                        <span class="block text-sm ml-4">Địa chỉ: Số 139, Lý Thường Kiệt, Phường 6, TP. Cà Mau.</span>
+                    </li>
+                    <li class="pl-2">
+                        <span class="font-semibold text-text-dark">Bệnh viện Sản - Nhi Cà Mau:</span>
+                        <span class="block text-sm ml-4">Địa chỉ: 183 Tôn Đức Thắng, Phường 5, TP. Cà Mau. (Nơi hỗ trợ các vấn đề chuyên sâu).</span>
+                    </li>
+                    <li class="pl-2">
+                        <span class="font-semibold text-text-dark">Trung tâm Y tế các huyện (Thới Bình, U Minh, Trần Văn Thời, ...):</span>
+                        <span class="block text-sm ml-4">Liên hệ khoa Sức khỏe Sinh sản tại TTYT huyện gần nhất.</span>
+                    </li>
+                </ul>
+
+                <h3 class="text-2xl font-bold text-text-dark mt-10 mb-6 text-primary-blue">Hỗ trợ Tâm lý & Tư vấn Thanh niên</h3>
+                <ul class="list-disc list-inside space-y-4 text-gray-700 ml-4">
+                    <li class="pl-2">
+                        <span class="font-semibold text-text-dark">Tỉnh Đoàn Cà Mau:</span>
+                        <span class="block text-sm ml-4">Địa chỉ: Số 02, Lưu Tấn Tài, Phường 5, TP. Cà Mau. (Kết nối tư vấn tâm lý học đường).</span>
+                    </li>
+                    <li class="pl-2">
+                        <span class="font-semibold text-text-dark">Đường dây nóng Quốc gia bảo vệ Trẻ em:</span>
+                        <span class="block text-sm ml-4 font-bold text-red-600">Gọi 111 (Miễn phí 24/7).</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-10 border-t-4 border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-500 text-sm">
+            &copy; 2025 YOU & YOUR BODY. Sức Khỏe Sinh Sản Học Đường Cà Mau. Bảo mật thông tin & Đáng tin cậy.
+        </div>
+    </footer>
+
+    <!-- JavaScript cho chức năng điều hướng và form (Single File JS) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageSections = document.querySelectorAll('.page-section');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const qaForm = document.getElementById('qa-form');
+            const qaSuccessMessage = document.getElementById('qa-success');
+
+            // Hàm chuyển trang
+            function showPage(targetId) {
+                // 1. Ẩn tất cả các trang
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // 2. Hiển thị trang mục tiêu
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                    // Cập nhật hash trong URL để người dùng có thể chia sẻ link
+                    window.location.hash = targetId;
+                }
+
+                // 3. Cập nhật trạng thái active cho nav link
+                navLinks.forEach(link => {
+                    const linkTarget = link.dataset.target;
+                    // Lọc để chỉ active các link chính (không phải link CTA)
+                    if (linkTarget === targetId && link.classList.contains('text-text-dark')) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+
+                // 4. Đóng menu mobile (nếu đang mở)
+                mobileMenu.classList.add('hidden');
+                
+                // 5. Cuộn lên đầu trang một cách mượt mà
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Xử lý sự kiện click trên các nav link
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = link.dataset.target;
+                    if (targetId) {
+                        showPage(targetId);
+                    }
+                });
+            });
+
+            // Gán sự kiện cho nút menu mobile
+            mobileMenuButton.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Xử lý form Gửi câu hỏi (Dùng để mô phỏng vì không có backend)
+            if (qaForm) {
+                qaForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const qaTopic = document.getElementById('qa-topic').value;
+                    const qaQuestion = document.getElementById('qa-question').value;
+
+                    // Kiểm tra điều kiện nhập liệu
+                    if (qaQuestion.trim() === "" || qaTopic === "") {
+                        qaSuccessMessage.textContent = 'Vui lòng điền đầy đủ chủ đề và câu hỏi.';
+                        qaSuccessMessage.className = 'font-semibold mt-4 text-center text-red-600';
+                        qaSuccessMessage.style.display = 'block';
+                        
+                        setTimeout(() => { qaSuccessMessage.style.display = 'none'; }, 5000);
+                        return;
+                    }
+                    
+                    // --- Giả lập gửi thành công (Không gửi lên server) ---
+                    console.log('Question submitted:', { topic: qaTopic, question: qaQuestion });
+
+                    qaSuccessMessage.textContent = 'Đã gửi câu hỏi thành công! Chuyên gia sẽ sớm phản hồi.';
+                    qaSuccessMessage.className = 'font-semibold mt-4 text-center text-green-600';
+                    qaSuccessMessage.style.display = 'block';
+                    qaForm.reset(); // Xóa nội dung form
+                    
+                    // Ẩn thông báo sau 5 giây
+                    setTimeout(() => {
+                        qaSuccessMessage.style.display = 'none';
+                    }, 5000);
+                });
+            }
+
+            // Logic để kiểm tra hash trong URL và hiển thị trang tương ứng khi tải lần đầu
+            const hashId = window.location.hash.substring(1);
+            if (hashId && document.getElementById(hashId)) {
+                showPage(hashId);
+            } else {
+                // Mặc định hiển thị trang chủ
+                showPage('page-home');
+            }
+        });
+    </script>
+
+</body>
+</html>
